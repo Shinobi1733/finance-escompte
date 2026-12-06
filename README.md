@@ -1,6 +1,6 @@
 # Finance — Escompte commercial
 
-Application de bureau en français pour les calculs d'escompte commercial.
+Application de bureau pour les calculs d'escompte commercial.
 
 ## Utiliser l'application
 
