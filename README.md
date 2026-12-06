@@ -39,13 +39,20 @@ Le dépôt contient un workflow qui compile l'application sur un runner Windows.
 L'exécutable inclut Python et Qt : l'utilisateur final n'a pas à installer
 Python, PySide6 ou Qt.
 
-1. Envoyez le code sur la branche `main` ou ouvrez l'onglet **Actions** du dépôt.
-2. Sélectionnez **Build Windows executable**.
-3. Choisissez **Run workflow** pour lancer une compilation manuelle. Les
-   nouveaux commits sur `main` déclenchent aussi une compilation.
-4. Ouvrez l'exécution terminée et téléchargez l'artifact
-   **FinanceEscompte-windows-x64**.
-5. Extrayez l'archive téléchargée et lancez `FinanceEscompte.exe`.
+Les commits envoyés sur `main` créent un artifact de compilation. Pour publier
+l'exécutable dans une Release, créez et poussez un tag de version :
+
+```bash
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+Le workflow compile l'application, crée une Release GitHub pour ce tag et y
+joint `FinanceEscompte.exe`. Téléchargez-le depuis **Releases → v2.0.0 →
+Assets**. L'archive artifact **FinanceEscompte-windows-x64** reste aussi
+disponible dans l'exécution correspondante de GitHub Actions. Une compilation
+manuelle est possible depuis **Actions → Build Windows executable → Run
+workflow**.
 
 Le workflow est défini dans
 `.github/workflows/build-windows.yml`. L'artifact est privé comme le dépôt et

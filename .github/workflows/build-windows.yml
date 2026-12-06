@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -36,3 +38,16 @@ jobs:
           name: FinanceEscompte-windows-x64
           path: dist_windows/FinanceEscompte.exe
           if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: pwsh
+        run: >-
+          gh release create "$env:RELEASE_TAG"
+          dist_windows/FinanceEscompte.exe
+          --verify-tag
+          --title "$env:RELEASE_TAG"
+          --generate-notes
