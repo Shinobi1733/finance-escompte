@@ -1,13 +1,40 @@
 # Finance — Escompte commercial
 
-Application de bureau: escompte simple,
-bordereau d'escompte commercial et équivalence d'effets.
+Application de bureau en français pour les calculs d'escompte commercial.
 
 ## Utiliser l'application
 
-### Depuis les sources
+L'application propose trois onglets :
+
+- **Escompte simple** : compare l'escompte commercial et l'escompte rationnel,
+  puis calcule le taux de revient.
+- **Bordereau d'escompte** : saisit les effets et calcule les escomptes,
+  commissions, jours de banque, TVA et montant net. Les résultats peuvent être
+  exportés en CSV.
+- **Échéances et équivalence** : calcule l'échéance moyenne pondérée et les
+  caractéristiques d'un effet de remplacement.
+
+Pour les dates des effets, utilisez le calendrier intégré. Les tableaux peuvent
+défiler horizontalement si toutes les colonnes ne tiennent pas dans la fenêtre.
+
+## Télécharger le code source
+
+Le dépôt est privé : connectez-vous à GitHub avec un compte qui y a accès.
+
+- **Télécharger une archive** : ouvrez le dépôt, choisissez **Code → Download
+  ZIP**, puis extrayez l'archive.
+- **Cloner avec Git** :
+
+```bash
+git clone https://github.com/Shinobi1733/finance-escompte.git
+cd finance-escompte
+```
+
+## Lancer depuis les sources
 
 Prérequis : Python 3.10 ou plus récent.
+
+### Windows
 
 ```powershell
 py -3 -m venv .venv
@@ -16,26 +43,38 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Dans PowerShell, si l'activation de l'environnement virtuel est bloquée, lancez
-directement :
+Si l'activation de l'environnement virtuel est bloquée dans PowerShell :
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
 
-### Onglets
+### Linux et macOS
 
-- **Escompte simple** : comparaison entre escompte commercial et rationnel et
-  calcul du taux de revient.
-- **Bordereau d'escompte** : saisie des effets, dates avec calendrier,
-  commissions, jours de banque, TVA et export CSV.
-- **Échéances et équivalence** : échéance moyenne pondérée et calcul d'un effet
-  de remplacement.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
+```
 
-## Conventions
+## Compiler un exécutable Windows depuis les sources
 
-- Année commerciale de 360 jours pour l'escompte et la commission d'endos.
-- Jours d'agios = jours entre la remise et l'échéance + jours de banque.
-- TVA calculée sur la commission fixe saisie.
-- Arrondi monétaire au millime.
+Prérequis : Windows, Python 3 et le lanceur `py`. Une connexion Internet est
+nécessaire pour installer les outils de compilation.
+
+À la racine du dossier extrait ou cloné, exécutez :
+
+```powershell
+.\build_windows.bat
+```
+
+Le fichier autonome sera créé ici :
+
+```text
+dist_windows\FinanceEscompte.exe
+```
+
+L'exécutable inclut Python et Qt ; l'ordinateur qui le lance n'a pas besoin
+d'installer Python, PySide6 ou Qt.
