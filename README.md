@@ -50,9 +50,17 @@ git push origin v2.0.0
 Le workflow compile l'application, crée une Release GitHub pour ce tag et y
 joint `FinanceEscompte.exe`. Téléchargez-le depuis **Releases → v2.0.0 →
 Assets**. L'archive artifact **FinanceEscompte-windows-x64** reste aussi
-disponible dans l'exécution correspondante de GitHub Actions. Une compilation
-manuelle est possible depuis **Actions → Build Windows executable → Run
-workflow**.
+disponible dans l'exécution correspondante de GitHub Actions ; elle contient
+également `FinanceEscompte-Debug.exe`, une version console utile au diagnostic.
+Si l'application normale se ferme sans afficher de fenêtre, lancez la version
+Debug depuis PowerShell pour voir les erreurs :
+
+```powershell
+.\FinanceEscompte-Debug.exe
+```
+
+Une compilation manuelle est possible depuis **Actions → Build Windows
+executable → Run workflow**.
 
 Le workflow est défini dans
 `.github/workflows/build-windows.yml`. L'artifact est privé comme le dépôt et
