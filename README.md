@@ -1,6 +1,6 @@
 # Finance — Escompte commercial
 
-Application de bureau en français pour les calculs du TD02 : escompte simple,
+Application de bureau: escompte simple,
 bordereau d'escompte commercial et équivalence d'effets.
 
 ## Utiliser l'application
