@@ -5,8 +5,10 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_CEILING
 from pathlib import Path
 
-# GTK-backed Qt theme plugins can abort when GNOME settings schemas are stale.
-os.environ["QT_QPA_PLATFORMTHEME"] = "generic"
+# GTK-backed Qt themes can abort with stale GNOME schemas; Windows should use
+# its native Qt platform theme.
+if sys.platform.startswith("linux"):
+    os.environ["QT_QPA_PLATFORMTHEME"] = "generic"
 
 from PySide6.QtCore import QDate, Qt
 from PySide6.QtWidgets import (

@@ -43,13 +43,14 @@ Les commits envoyés sur `main` créent un artifact de compilation. Pour publier
 l'exécutable dans une Release, créez et poussez un tag de version :
 
 ```bash
-git tag v2.0.0
-git push origin v2.0.0
+git tag v2.0.1
+git push origin v2.0.1
 ```
 
 Le workflow compile l'application, crée une Release GitHub pour ce tag et y
-joint `FinanceEscompte.exe`. Téléchargez-le depuis **Releases → v2.0.0 →
-Assets**. L'archive artifact **FinanceEscompte-windows-x64** reste aussi
+joint `FinanceEscompte.exe`. Téléchargez-le depuis la Release correspondant au
+tag, dans la section **Assets**. L'archive artifact
+**FinanceEscompte-windows-x64** reste aussi
 disponible dans l'exécution correspondante de GitHub Actions ; elle contient
 également `FinanceEscompte-Debug.exe`, une version console utile au diagnostic.
 Si l'application normale se ferme sans afficher de fenêtre, lancez la version
