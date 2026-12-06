@@ -1,0 +1,8 @@
+.venv/
+.venv-build/
+__pycache__/
+*.py[cod]
+build/
+build_windows/
+dist/
+dist_windows/
